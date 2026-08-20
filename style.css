@@ -1,0 +1,416 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+h1 {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 36px;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 40px;
+
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.navigation,
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation div,
+.filters div {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.navigation div:hover,
+.filters div:hover {
+    color: #666;
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search input {
+    width: 250px;
+    padding: 9px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+.search input:focus {
+    border-color: #777;
+}
+
+.search-button {
+    padding: 9px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-button:hover {
+    background-color: #444;
+}
+
+
+/* =========================
+   GAME GRID
+========================= */
+
+.games {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+
+    gap: 25px;
+
+    padding: 35px 50px;
+}
+
+
+/* =========================
+   GAME CARD
+========================= */
+
+.games > div {
+    background-color: white;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.games > div:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   GAME IMAGE
+========================= */
+
+.game-image {
+    width: 100%;
+    height: 280px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================
+   CARD TEXT
+========================= */
+
+.games h3 {
+    margin: 16px 18px 10px;
+
+    font-size: 20px;
+}
+
+.games p {
+    margin: 7px 18px;
+
+    font-size: 14px;
+
+    color: #555;
+}
+
+.games p:last-child {
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   GAME DETAILS
+========================= */
+
+.game-details {
+    width: min(900px, 90%);
+
+    margin: 40px auto;
+    padding: 30px;
+
+    background-color: white;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.game-details h3 {
+    text-align: center;
+
+    font-size: 32px;
+
+    margin-top: 0;
+}
+
+.game-details img {
+    width: 300px;
+    height: 400px;
+
+    display: block;
+
+    margin: 25px auto;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+.game-details p {
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin: 10px 0;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+
+.back-button {
+    display: block;
+    margin: 15px auto 30px;
+    padding: 5px 10px;
+    width: auto;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #222;
+    color: white;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background-color: #444;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .games {
+        padding: 25px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .navigation,
+    .filters {
+        gap: 15px;
+    }
+
+    .search input {
+        width: 180px;
+    }
+
+    .games {
+        grid-template-columns: 1fr;
+
+        padding: 20px;
+    }
+
+    .game-image {
+        height: 350px;
+    }
+
+    .game-details {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .game-details img {
+        width: 220px;
+        height: 300px;
+    }
+
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 40px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.filters select {
+    padding: 9px 12px;
+
+    min-width: 140px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    background-color: white;
+
+    font-size: 14px;
+    color: #333;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.filters select:focus {
+    border-color: #777;
+}
+
+#filter-button {
+    padding: 9px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+#filter-button:hover {
+    background-color: #444;
+}
+@media (max-width: 700px) {
+
+    .filters {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .filters select {
+        min-width: 120px;
+    }
+
+}
+
+#reset-button {
+    padding: 9px 16px;
+    margin-left: 6px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    background-color: #222;
+    color:white;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#reset-button:hover {
+    background-color: #f0f0f0;
+    border-color: #999;
+}
+
+
+#search-button {
+    padding: 9px 16px;
+    margin-left: 6px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    background-color: #222;
+    color:white;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>GameHub</h1>
+    <nav>
+        <div class="navigation">
+            <div class = "home">Home</div>
+            <div class="favourites">Favourite</div>
+            <div class="about">About</div>
+        </div>
+        <div class="search">
+            <label for="mySearch">Search a Game</label>
+            <input type="search" id = "mySearch">
+            <button type = "submit" id = "search-button">Find</button>
+        </div>
+        <div class="filters">
+            <div>
+                <select name="genre" id="genre" >
+                    <option value="" disabled selected hidden>Genre</option>
+                    <option value="action">Action</option>
+                    <option value="rpg">RPG</option>
+                    <option value="sports">Sports</option>
+                    <option value="racing">Racing</option>
+                </select>
+
+            </div>
+            <div>
+                <select name="platform" id="platform" >
+                    <option value="" disabled selected hidden>Platform</option>
+                    <option value="pc">PC</option>
+                    <option value="playstation">Playstation</option>
+                    <option value="xbox">Xbox</option>
+                </select>
+
+            </div>
+            <div>
+                <select name="sort" id="sort" >
+                    <option value="" disabled selected hidden>Sort</option>
+                    <option value="ratinglh">Rating low-high</option>
+                    <option value="ratinghl">Rating high-low</option>
+                    <option value="az">A-Z</option>
+                </select>
+            </div>
+            <div>
+                <button id = 'filter-button'>Apply filters</button>
+                <button id="reset-button">Reset</button>
+            </div>
+        </div>
+
+    </nav>
+    <main>
+        <div class="games"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
